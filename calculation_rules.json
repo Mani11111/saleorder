@@ -1,0 +1,47 @@
+{
+  "single_leaf": {
+    "shutter_width_deduction_mm": 82,
+    "shutter_height_deduction_mm": 50,
+    "blank_width_addition_mm": 139,
+    "blank_height_addition_mm": 0
+  },
+  "double_leaf_equal": {
+    "total_shutter_width_deduction_mm": 82,
+    "shutter_height_deduction_mm": 50,
+    "blank_width_addition_mm": 139,
+    "blank_height_addition_mm": 0
+  },
+  "double_leaf_unequal": {
+    "total_shutter_width_deduction_mm": 82,
+    "shutter_height_deduction_mm": 50,
+    "blank_width_addition_mm": 139,
+    "blank_height_addition_mm": 0,
+    "main_leaf_ratio": 0.6
+  },
+  "fire_rated": {
+    "shutter_width_deduction_mm": 82,
+    "shutter_height_deduction_mm": 50,
+    "blank_width_addition_mm": 139,
+    "blank_height_addition_mm": 0
+  },
+  "frame": {
+    "frame_width_addition_to_rebate_mm": 127
+  },
+  "powder_coating": {
+    "shutter_width_addition_mm": 45,
+    "shutter_height_addition_mm": 37,
+    "frame_qty_per_door": 1,
+    "head_frame_qty_per_door": 2,
+    "square_mm_per_sqft": 92903.04
+  },
+  "rounding": {
+    "decimal_places": 0
+  },
+  "hinges": {
+    "height_threshold_mm": 2300,
+    "single_leaf_at_or_below_threshold": 3,
+    "single_leaf_above_threshold": 4,
+    "double_leaf_at_or_below_threshold": 6,
+    "double_leaf_above_threshold": 8
+  }
+}

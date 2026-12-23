@@ -1,0 +1,254 @@
+
+{
+  "single_leaf": [
+    {
+      "description": "SS Ball Bearing Butt Hinges 101 x 76 x 3 mm - DTPL Make",
+      "quantity": "",
+      "value": "",
+      "specification": "",
+      "kind": "hardware",
+      "quantity_basis": "automatic",
+      "scope": "our_scope"
+    },
+    {
+      "description": "Mortice Sash Lock Lever Handle with One Side Key with Thumbturn - ML-100A Dorset Make",
+      "quantity": "",
+      "value": "",
+      "specification": "",
+      "kind": "hardware",
+      "quantity_basis": "per_door",
+      "scope": "our_scope"
+    },
+    {
+      "description": "SS 304 Kick Plate 450mm Height",
+      "quantity": "",
+      "value": "",
+      "specification": "",
+      "kind": "hardware",
+      "quantity_basis": "per_door",
+      "scope": "our_scope"
+    },
+    {
+      "description": "Infill Material of Shutter",
+      "quantity": "",
+      "value": "",
+      "specification": "",
+      "kind": "material",
+      "quantity_basis": "per_door",
+      "scope": "our_scope"
+    },
+    {
+      "description": "Infill Material of Frame",
+      "quantity": "",
+      "value": "",
+      "specification": "",
+      "kind": "material",
+      "quantity_basis": "per_door",
+      "scope": "our_scope"
+    },
+    {
+      "description": "Packing of Door & Frame",
+      "quantity": "",
+      "value": "",
+      "specification": "",
+      "kind": "material",
+      "quantity_basis": "per_door",
+      "scope": "our_scope"
+    }
+  ],
+  "double_leaf_equal": [
+    {
+      "description": "SS Ball Bearing Butt Hinges",
+      "quantity": "",
+      "value": "",
+      "specification": "",
+      "kind": "hardware",
+      "quantity_basis": "automatic",
+      "scope": "our_scope"
+    },
+    {
+      "description": "Flush Bolts",
+      "quantity": "",
+      "value": "",
+      "specification": "",
+      "kind": "hardware",
+      "quantity_basis": "per_door",
+      "scope": "our_scope"
+    },
+    {
+      "description": "Lockset",
+      "quantity": "",
+      "value": "",
+      "specification": "",
+      "kind": "hardware",
+      "quantity_basis": "per_door",
+      "scope": "our_scope"
+    },
+    {
+      "description": "Infill Material of Shutter",
+      "quantity": "",
+      "value": "",
+      "specification": "",
+      "kind": "material",
+      "quantity_basis": "per_door",
+      "scope": "our_scope"
+    },
+    {
+      "description": "Infill Material of Frame",
+      "quantity": "",
+      "value": "",
+      "specification": "",
+      "kind": "material",
+      "quantity_basis": "per_door",
+      "scope": "our_scope"
+    },
+    {
+      "description": "Packing of Door & Frame",
+      "quantity": "",
+      "value": "",
+      "specification": "",
+      "kind": "material",
+      "quantity_basis": "per_door",
+      "scope": "our_scope"
+    }
+  ],
+  "double_leaf_unequal": [
+    {
+      "description": "SS Ball Bearing Butt Hinges",
+      "quantity": "",
+      "value": "",
+      "specification": "",
+      "kind": "hardware",
+      "quantity_basis": "automatic",
+      "scope": "our_scope"
+    },
+    {
+      "description": "Flush Bolts",
+      "quantity": "",
+      "value": "",
+      "specification": "",
+      "kind": "hardware",
+      "quantity_basis": "per_door",
+      "scope": "our_scope"
+    },
+    {
+      "description": "Lockset",
+      "quantity": "",
+      "value": "",
+      "specification": "",
+      "kind": "hardware",
+      "quantity_basis": "per_door",
+      "scope": "our_scope"
+    },
+    {
+      "description": "Coordinator",
+      "quantity": "",
+      "value": "",
+      "specification": "",
+      "kind": "hardware",
+      "quantity_basis": "per_door",
+      "scope": "our_scope"
+    },
+    {
+      "description": "Infill Material of Shutter",
+      "quantity": "",
+      "value": "",
+      "specification": "",
+      "kind": "material",
+      "quantity_basis": "per_door",
+      "scope": "our_scope"
+    },
+    {
+      "description": "Infill Material of Frame",
+      "quantity": "",
+      "value": "",
+      "specification": "",
+      "kind": "material",
+      "quantity_basis": "per_door",
+      "scope": "our_scope"
+    }
+  ],
+  "fire_rated": [
+    {
+      "description": "SS Ball Bearing Butt Hinges 101 x 76 x 3 mm- DTPL Make",
+      "quantity": "4",
+      "value": "",
+      "specification": "Shutter Thickness:-46 mm",
+      "kind": "hardware",
+      "quantity_basis": "automatic",
+      "scope": "our_scope"
+    },
+    {
+      "description": "Door Closer Standard Arm - DTPL Make",
+      "quantity": "1",
+      "value": "",
+      "specification": "Shutter Sheet Thickness:-0.8 mm GPSP",
+      "kind": "hardware",
+      "quantity_basis": "per_door",
+      "scope": "our_scope"
+    },
+    {
+      "description": "Single Glazed Fire Glass 210 x 310 x 5mm",
+      "quantity": "1",
+      "value": "",
+      "specification": "Frame Sheet Thickness:-1.2 mm GPSP",
+      "kind": "hardware",
+      "quantity_basis": "per_door",
+      "scope": "our_scope"
+    },
+    {
+      "description": "Single Point Panic Bar with External Trim- DTPL Make",
+      "quantity": "1",
+      "value": "",
+      "specification": "Rebit size -As per Mentioned Above",
+      "kind": "hardware",
+      "quantity_basis": "per_door",
+      "scope": "our_scope"
+    },
+    {
+      "description": "C-Channel 85x110",
+      "quantity": "1",
+      "value": "",
+      "specification": "PUSH SIDE LIPPING",
+      "kind": "hardware",
+      "quantity_basis": "per_door",
+      "scope": "our_scope"
+    },
+    {
+      "description": "C-Channel 55x110",
+      "quantity": "1",
+      "value": "",
+      "specification": "",
+      "kind": "hardware",
+      "quantity_basis": "per_door",
+      "scope": "our_scope"
+    },
+    {
+      "description": "Infill Material of Shutter",
+      "quantity": "",
+      "value": "Honey comb",
+      "specification": "",
+      "kind": "material",
+      "quantity_basis": "per_door",
+      "scope": "our_scope"
+    },
+    {
+      "description": "Infill Material of Frame",
+      "quantity": "",
+      "value": "Puff",
+      "specification": "",
+      "kind": "material",
+      "quantity_basis": "per_door",
+      "scope": "our_scope"
+    },
+    {
+      "description": "Packing of Door & Frame",
+      "quantity": "",
+      "value": "Protective Tape",
+      "specification": "",
+      "kind": "material",
+      "quantity_basis": "per_door",
+      "scope": "our_scope"
+    }
+  ]
+}
