@@ -131,3 +131,5 @@ These are the single-leaf formulas visible in the supplied company workbook. Dou
 6. Select **Download Excel + A4 PDF** once to download the generated Excel and PDF together in one ZIP.
 
 Supported source formats: text-based PDF, `.xlsx`, and `.xlsm`. Scanned/image-only PDFs need OCR and are not automatically read by this version; the importer displays a warning if it cannot identify door rows. The Excel importer reads the first job order in a worksheet; if a workbook contains multiple job orders, upload/export each job separately. The importer does not use source powder-coating values as trusted calculations: the app recalculates them from its configured manufacturing rules.
+#   s a l e o r d e r  
+ 
