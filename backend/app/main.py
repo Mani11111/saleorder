@@ -366,3 +366,44 @@ async def extract_file(file: UploadFile = File(...)):
 
     finally:
         await file.close()
+
+
+
+
+
+
+
+# ==========================================
+# SERVE REACT FRONTEND ON RENDER
+# ==========================================
+
+from fastapi.staticfiles import StaticFiles
+
+FRONTEND_DIST = (
+    Path(__file__).resolve().parents[2] / "frontend" / "dist"
+)
+
+if FRONTEND_DIST.exists():
+
+    @app.get("/")
+    async def serve_home():
+        return FileResponse(FRONTEND_DIST / "index.html")
+
+    @app.get("/{full_path:path}")
+    async def serve_react(full_path: str):
+
+        # Do not redirect unknown API requests to React
+        if full_path == "api" or full_path.startswith("api/"):
+            raise HTTPException(status_code=404, detail="API endpoint not found")
+
+        requested_file = (FRONTEND_DIST / full_path).resolve()
+
+        # Serve existing frontend files
+        if (
+            FRONTEND_DIST.resolve() in requested_file.parents
+            and requested_file.is_file()
+        ):
+            return FileResponse(requested_file)
+
+        # React SPA fallback for frontend routes
+        return FileResponse(FRONTEND_DIST / "index.html")
