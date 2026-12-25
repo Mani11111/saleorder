@@ -15,7 +15,7 @@ import {
 } from "lucide-react";
 import "./style.css";
 
-const API = "http://127.0.0.1:8000/api";
+const API = "/api";
 
 const displayDate = (value) => {
   if (!value) return "";
