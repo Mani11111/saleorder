@@ -478,16 +478,16 @@ function App() {
 
       // Combined ZIP response
       if (data.download) {
-        window.location.href = "http://127.0.0.1:8000" + data.download;
+        window.location.href = "https://saleorder.onrender.com/" + data.download;
       }
       // Separate Excel and PDF response
       else if (data.excel || data.pdf) {
         if (data.excel) {
-          window.open("http://127.0.0.1:8000" + data.excel, "_blank");
+          window.open("https://saleorder.onrender.com/" + data.excel, "_blank");
         }
 
         if (data.pdf) {
-          window.open("http://127.0.0.1:8000" + data.pdf, "_blank");
+          window.open("https://saleorder.onrender.com/" + data.pdf, "_blank");
         }
       } else {
         throw new Error(
