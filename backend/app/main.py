@@ -325,7 +325,7 @@ async def extract_file(file: UploadFile = File(...)):
             )
 
         # IMPORTANT: filename first, file bytes second
-        parsed = parse_any(filename, content)
+        parsed = extract_with_gemini(filename, content)
         print("UPLOAD FILENAME:", filename)
         print("UPLOAD CONTENT SIZE:", len(content))
         print("PARSER RESULT TYPE:", type(parsed))
