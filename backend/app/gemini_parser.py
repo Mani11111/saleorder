@@ -218,7 +218,7 @@ def extract_with_gemini(filename: str, data: bytes) -> dict[str, Any]:
         content = [PROMPT + "\n\nDOCUMENT CONTENT:\n" + extracted_text[:180000]]
 
     response = client.models.generate_content(
-        model=os.getenv("GEMINI_MODEL", "gemini-2.5-flash"),
+        model=os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite"),
         contents=content,
         config=types.GenerateContentConfig(
             response_mime_type="application/json",
