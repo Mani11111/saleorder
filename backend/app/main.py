@@ -9,7 +9,7 @@ from .database import init_db, list_jobs, get_job, save_job, delete_job
 from .calculations import calculate_job, calculate_hardware_schedule
 from .config import load_json, save_json, DEFAULT_RULES, DEFAULT_HARDWARE, OUTPUT_DIR
 from .generators import generate_excel, generate_pdf
-from .upload_parser import parse_excel, parse_pdf, parse_any
+from .gemini_parser import extract_with_gemini
 
 
 app=FastAPI(title="Door Manufacturing Automation API",version="1.0.0")
@@ -120,7 +120,7 @@ def remove_job(job_id:int):
 
 #         filename = file.filename or "upload.pdf"
 
-#         parsed = parse_any(filename, content)
+#         parsed = extract_with_gemini(filename, content)
 
 #         return parsed
 
@@ -337,7 +337,7 @@ async def extract_file(file: UploadFile = File(...)):
         doors = parsed.get("doors", [])
 
         message = (
-            f"Extracted {len(doors)} door row(s) from {filename}."
+            f"Gemini extracted {len(doors)} door row(s) from {filename}."
             if doors
             else parsed.get(
                 "extraction_warning",
