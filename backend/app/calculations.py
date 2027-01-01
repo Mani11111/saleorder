@@ -189,8 +189,8 @@ def calculate_door(door, rules):
 
         cfg = r["double_leaf_equal"]
 
-        # Excel rule for equal double doors: (overall width - 88) / 2.
-        total_shutter_w = width - 88
+        # Excel rule for equal double doors: (overall width - configured deduction) / 2.
+        total_shutter_w = width - cfg.get("total_shutter_width_deduction_mm", 88)
         if total_shutter_w <= 0:
             raise ValueError("Invalid double door width.")
         shutter_widths = [total_shutter_w / 2, total_shutter_w / 2]
@@ -260,11 +260,11 @@ def calculate_door(door, rules):
     # --------------------------------------------------------
 
     if leaf_count == 2:
-        # Recalculate both blank sizes from the current shutter widths.
-        # Excel: Blank P1 = Shutter 1 + 186; Blank P2 = Shutter 2 + 122.
+        # Separate, editable P-blank allowances for the two double-door leaves.
+        # Values mirror the supplied workbook: P1 = S1 + 186; P2 = S2 + 122.
         blank_widths = [
-            shutter_widths[0] + 186,
-            shutter_widths[1] + 122,
+            shutter_widths[0] + cfg.get("blank_p_leaf_1_addition_mm", 186),
+            shutter_widths[1] + cfg.get("blank_p_leaf_2_addition_mm", 122),
         ]
     else:
         blank_widths = [
@@ -339,11 +339,11 @@ def calculate_door(door, rules):
     # --------------------------------------------------------
 
     if leaf_count == 2:
-        # Recalculate both Blank L sizes from the current Blank P values.
-        # Excel: Blank L1 = Blank P1 - 170; Blank L2 = Blank P2 - 77.
+        # Separate, editable L-blank deductions for the two double-door leaves.
+        # Values mirror the supplied workbook: L1 = P1 - 170; L2 = P2 - 77.
         blank_l_widths = [
-            blank_widths[0] - 170,
-            blank_widths[1] - 77,
+            blank_widths[0] - cfg.get("blank_l_leaf_1_deduction_mm", 170),
+            blank_widths[1] - cfg.get("blank_l_leaf_2_deduction_mm", 77),
         ]
     else:
         blank_l_widths = [blank_widths[0] - 111]
