@@ -69,4 +69,17 @@ def merge_defaults(default, saved):
     for key, value in saved.items():
         if key not in merged:
             merged[key] = value
+
+    # Migrate the previous built-in double-door width deduction (82 mm)
+    # to the workbook's current 88 mm rule. Preserve any other user-edited value.
+    if (
+        "total_shutter_width_deduction_mm" in merged
+        and merged.get("total_shutter_width_deduction_mm") == 82
+        and (
+            "blank_p_leaf_1_addition_mm" in merged
+            or "small_leaf_width_mm" in merged
+        )
+    ):
+        merged["total_shutter_width_deduction_mm"] = 88
+
     return merged
