@@ -11,11 +11,25 @@ TEMPLATE_DIR.mkdir(exist_ok=True)
 DEFAULT_RULES = {
     "single_leaf": {"shutter_width_deduction_mm": 82, "shutter_height_deduction_mm": 50,
                     "blank_width_addition_mm": 139, "blank_height_addition_mm": 0},
-    "double_leaf_equal": {"total_shutter_width_deduction_mm": 82, "shutter_height_deduction_mm": 50,
-                          "blank_width_addition_mm": 139, "blank_height_addition_mm": 0},
-    "double_leaf_unequal": {"total_shutter_width_deduction_mm": 82, "shutter_height_deduction_mm": 50,
-                            "blank_width_addition_mm": 139, "blank_height_addition_mm": 0,
-                            "main_leaf_ratio": 0.6},
+    "double_leaf_equal": {
+        "total_shutter_width_deduction_mm": 88,
+        "shutter_height_deduction_mm": 50,
+        "blank_p_leaf_1_addition_mm": 186,
+        "blank_p_leaf_2_addition_mm": 122,
+        "blank_l_leaf_1_deduction_mm": 170,
+        "blank_l_leaf_2_deduction_mm": 77,
+        "blank_height_addition_mm": 0
+    },
+    "double_leaf_unequal": {
+        "total_shutter_width_deduction_mm": 88,
+        "shutter_height_deduction_mm": 50,
+        "small_leaf_width_mm": 300,
+        "blank_p_leaf_1_addition_mm": 186,
+        "blank_p_leaf_2_addition_mm": 122,
+        "blank_l_leaf_1_deduction_mm": 170,
+        "blank_l_leaf_2_deduction_mm": 77,
+        "blank_height_addition_mm": 0
+    },
     "fire_rated": {"shutter_width_deduction_mm": 82, "shutter_height_deduction_mm": 50,
                    "blank_width_addition_mm": 139, "blank_height_addition_mm": 0},
     "frame": {"frame_width_addition_to_rebate_mm": 127},
@@ -40,3 +54,19 @@ def load_json(name, default):
 
 def save_json(name, data):
     (BASE_DIR / name).write_text(json.dumps(data, indent=2), encoding="utf-8")
+
+
+def merge_defaults(default, saved):
+    """Merge newly introduced settings into existing saved configuration."""
+    if not isinstance(default, dict) or not isinstance(saved, dict):
+        return saved if saved is not None else default
+    merged = {}
+    for key, value in default.items():
+        if key in saved:
+            merged[key] = merge_defaults(value, saved[key]) if isinstance(value, dict) else saved[key]
+        else:
+            merged[key] = value
+    for key, value in saved.items():
+        if key not in merged:
+            merged[key] = value
+    return merged

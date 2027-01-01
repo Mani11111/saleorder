@@ -7,7 +7,7 @@ from pathlib import Path
 import json, fitz, zipfile
 from .database import init_db, list_jobs, get_job, save_job, delete_job
 from .calculations import calculate_job, calculate_hardware_schedule
-from .config import load_json, save_json, DEFAULT_RULES, DEFAULT_HARDWARE, OUTPUT_DIR
+from .config import load_json, save_json, DEFAULT_RULES, DEFAULT_HARDWARE, OUTPUT_DIR, merge_defaults
 from .generators import generate_excel, generate_pdf
 from .gemini_parser import extract_with_gemini
 
@@ -133,7 +133,11 @@ def remove_job(job_id:int):
 #         )
 
 @app.get("/api/settings/rules")
-def get_rules(): return load_json("calculation_rules.json",DEFAULT_RULES)
+def get_rules():
+    return merge_defaults(
+        DEFAULT_RULES,
+        load_json("calculation_rules.json", DEFAULT_RULES)
+    )
 
 @app.put("/api/settings/rules")
 def update_rules(data:dict):

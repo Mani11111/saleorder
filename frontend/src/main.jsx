@@ -1159,62 +1159,79 @@ function App() {
                       </thead>
 
                       <tbody>
-                        {(previewData.rows || []).map((row, index) => (
-                          <tr key={index}>
-                            <td>
-                              {Number(
-                                String(row.door_no || "").match(/\d+/)?.[0] ||
-                                  index + 1,
+                        {(previewData.rows || []).map((row, index) => {
+                          const isDouble =
+                            String(row.door_type || "").toLowerCase().includes("double") ||
+                            (Array.isArray(row.shutters) && row.shutters.length > 1);
+
+                          return (
+                            <React.Fragment key={index}>
+                              <tr>
+                                <td rowSpan={isDouble ? 2 : 1}>
+                                  {Number(
+                                    String(row.door_no || "").match(/\d+/)?.[0] ||
+                                      index + 1,
+                                  )}
+                                </td>
+                                <td rowSpan={isDouble ? 2 : 1}>{row.door_no}</td>
+                                <td rowSpan={isDouble ? 2 : 1}>{isDouble ? "DD" : "SD"}</td>
+                                <td rowSpan={isDouble ? 2 : 1}>{row.width_mm}</td>
+                                <td rowSpan={isDouble ? 2 : 1}>{row.height_mm}</td>
+                                <td rowSpan={isDouble ? 2 : 1}>{row.rebate_mm}</td>
+                                <td rowSpan={isDouble ? 2 : 1}>{row.opening}</td>
+                                <td rowSpan={isDouble ? 2 : 1}>{row.quantity}</td>
+                                <td>
+                                  {row.shutters?.[0]?.shutter_width_mm ??
+                                    row.shutter_1_width_mm ?? ""}
+                                </td>
+                                <td>
+                                  {row.shutters?.[0]?.shutter_height_mm ??
+                                    row.shutter_1_height_mm ?? ""}
+                                </td>
+                                <td>
+                                  {row.shutters?.[1]?.shutter_width_mm ??
+                                    row.shutter_2_width_mm ?? ""}
+                                </td>
+                                <td>
+                                  {row.shutters?.[1]?.shutter_height_mm ??
+                                    row.shutter_2_height_mm ?? ""}
+                                </td>
+                                <td>{row.quantity}</td>
+                                <td>{row.blank_1_width_mm ?? row.shutters?.[0]?.blank_width_mm ?? ""}</td>
+                                <td>{row.blank_1_height_mm ?? row.shutters?.[0]?.blank_height_mm ?? ""}</td>
+                                <td>{row.quantity}</td>
+                                <td>{row.blank_l_1_width_mm ?? row.blank_l_width_mm ?? row.shutters?.[0]?.blank_l_width_mm ?? ""}</td>
+                                <td>{row.blank_l_1_height_mm ?? row.blank_l_height_mm ?? row.shutters?.[0]?.blank_l_height_mm ?? ""}</td>
+                                <td>{row.quantity}</td>
+                                <td rowSpan={isDouble ? 2 : 1}>
+                                  {row.frame_cutting_width_mm ?? row.frame_width_mm}
+                                </td>
+                                <td rowSpan={isDouble ? 2 : 1}>
+                                  {row.frame_cutting_height_mm ?? row.frame_height_mm}
+                                </td>
+                                <td rowSpan={isDouble ? 2 : 1}>{row.frame_quantity ?? row.quantity * 2}</td>
+                                <td rowSpan={isDouble ? 2 : 1}>{row.head_frame_width_mm}</td>
+                                <td rowSpan={isDouble ? 2 : 1}>{row.head_frame_height_mm}</td>
+                                <td rowSpan={isDouble ? 2 : 1}>{row.quantity}</td>
+                              </tr>
+                              {isDouble && (
+                                <tr>
+                                  <td></td>
+                                  <td></td>
+                                  <td></td>
+                                  <td></td>
+                                  <td>{row.quantity}</td>
+                                  <td>{row.blank_2_width_mm ?? row.shutters?.[1]?.blank_width_mm ?? ""}</td>
+                                  <td>{row.blank_2_height_mm ?? row.shutters?.[1]?.blank_height_mm ?? ""}</td>
+                                  <td>{row.quantity}</td>
+                                  <td>{row.blank_l_2_width_mm ?? row.shutters?.[1]?.blank_l_width_mm ?? ""}</td>
+                                  <td>{row.blank_l_2_height_mm ?? row.shutters?.[1]?.blank_l_height_mm ?? ""}</td>
+                                  <td>{row.quantity}</td>
+                                </tr>
                               )}
-                            </td>
-                            <td>{row.door_no}</td>
-                            <td>
-                              {String(row.door_type || "").toLowerCase().includes("double") ||
-                              (Array.isArray(row.shutters) && row.shutters.length > 1)
-                                ? "DD"
-                                : "SD"}
-                            </td>
-                            <td>{row.width_mm}</td>
-                            <td>{row.height_mm}</td>
-                            <td>{row.rebate_mm}</td>
-                            <td>{row.opening}</td>
-                            <td>{row.quantity}</td>
-                            <td>
-                              {row.shutters?.[0]?.shutter_width_mm ??
-                                row.shutter_1_width_mm ?? ""}
-                            </td>
-                            <td>
-                              {row.shutters?.[0]?.shutter_height_mm ??
-                                row.shutter_1_height_mm ?? ""}
-                            </td>
-                            <td>
-                              {row.shutters?.[1]?.shutter_width_mm ??
-                                row.shutter_2_width_mm ?? ""}
-                            </td>
-                            <td>
-                              {row.shutters?.[1]?.shutter_height_mm ??
-                                row.shutter_2_height_mm ?? ""}
-                            </td>
-                            <td>{row.quantity}</td>
-                            <td>{row.blank_1_width_mm}</td>
-                            <td>{row.blank_1_height_mm}</td>
-                            <td>{row.quantity}</td>
-                            <td>{row.blank_l_width_mm ?? ""}</td>
-                            <td>{row.blank_l_height_mm ?? ""}</td>
-                            <td>{row.blank_l_width_mm ? row.quantity : ""}</td>
-                            <td>
-                              {row.frame_cutting_width_mm ?? row.frame_width_mm}
-                            </td>
-                            <td>
-                              {row.frame_cutting_height_mm ??
-                                row.frame_height_mm}
-                            </td>
-                            <td>{row.frame_quantity ?? row.quantity * 2}</td>
-                            <td>{row.head_frame_width_mm}</td>
-                            <td>{row.head_frame_height_mm}</td>
-                            <td>{row.quantity}</td>
-                          </tr>
-                        ))}
+                            </React.Fragment>
+                          );
+                        })}
 
                         <tr>
                           <th colSpan="7">TOTAL DOORS</th>

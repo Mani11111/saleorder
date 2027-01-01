@@ -99,10 +99,24 @@ def parse_excel(content):
                 if not job["job_description"]:
                     job["job_description"] = c
 
-            # Identify table headers by their labels, not by a fixed row number.
-            is_door_header = "DOOR NO" in joined and ("REBITE SIZE" in joined or "REBYTE SIZE" in joined)
+            # Identify the door table header even when customers spell Rebate differently.
+            header_compact = re.sub(r"[^A-Z0-9]", "", joined)
+            has_rebate_header = any(
+                label in header_compact
+                for label in ("REBATESIZE", "REBITESIZE", "REBYTESIZE")
+            )
+            is_door_header = "DOORNO" in header_compact and has_rebate_header
             if is_door_header:
                 in_schedule, in_hardware, in_powder = True, False, False
+                last_door = None
+                rebate_col = next(
+                    (
+                        idx for idx, value in enumerate(row)
+                        if "REB" in re.sub(r"[^A-Z]", "", _s(value).upper())
+                        and "SIZE" in re.sub(r"[^A-Z]", "", _s(value).upper())
+                    ),
+                    6,
+                )
                 continue
             if "HARDWARE OUR SCOPE" in joined:
                 in_schedule, in_powder = False, False
@@ -121,12 +135,17 @@ def parse_excel(content):
                 door_no = _s(padded[3])
                 if door_no and re.match(r"^[A-Za-z]{1,5}[-/]?\d+[A-Za-z]?$", door_no):
                     width, height = _num(padded[4]), _num(padded[5])
-                    if width is not None and height is not None and door_no.upper() not in seen_door_ids:
+                    door_key = (
+                        ws.title,
+                        re.sub(r"\s+", " ", section_description).strip().upper(),
+                        door_no.upper(),
+                    )
+                    if width is not None and height is not None and door_key not in seen_door_ids:
                         desc = section_description.lower()
                         if "unequal" in desc:
                             typ = "double_leaf_unequal"
                         elif "double" in desc:
-                            typ = "double_leaf"
+                            typ = "double_leaf_equal"
                         elif "fire" in desc:
                             typ = "fire_rated"
                         elif "toilet" in desc:
@@ -136,7 +155,7 @@ def parse_excel(content):
                         parsed_door = {
                             "door_no": door_no, "description": section_description,
                             "door_type": typ, "width_mm": width, "height_mm": height,
-                            "rebate_mm": _num(padded[6], 125), "opening": _s(padded[7]),
+                            "rebate_mm": _num(padded[rebate_col], 125), "opening": _s(padded[7]),
                             "quantity": int(_num(padded[8], 1)),
                             "shutter_1_width_mm": _num(padded[9]), "shutter_1_height_mm": _num(padded[10]),
                             "blank_1_width_mm": _num(padded[12]), "blank_1_height_mm": _num(padded[13]),
@@ -146,7 +165,7 @@ def parse_excel(content):
                         }
                         all_doors.append(parsed_door)
                         last_door = parsed_door
-                        seen_door_ids.add(door_no.upper())
+                        seen_door_ids.add(door_key)
                 elif last_door is not None:
                     # Double-leaf schedules place the second shutter/blank on a
                     # continuation row with no repeated door number.
@@ -158,6 +177,11 @@ def parse_excel(content):
                     if bw is not None and bh is not None:
                         last_door["blank_2_width_mm"] = bw
                         last_door["blank_2_height_mm"] = bh
+                    # The second Blank Size (L) is in columns P/Q as well.
+                    blank_l_w, blank_l_h = _num(padded[15]), _num(padded[16])
+                    if blank_l_w is not None and blank_l_h is not None:
+                        last_door["blank_l_2_width_mm"] = blank_l_w
+                        last_door["blank_l_2_height_mm"] = blank_l_h
 
             if in_hardware:
                 serial = _num(padded[2]); desc = _s(padded[3]); qty = _s(padded[15]); spec = _s(padded[17])
@@ -1858,12 +1882,43 @@ def parse_any(filename: str, content: bytes):
 
     ext = Path(filename).suffix.lower()
 
-    # Excel parsing remains unchanged.
-    if ext in (".xlsx", ".xlsm"):
+    # Parse both modern Excel files and legacy .xls workbooks.
+    if ext in (".xlsx", ".xlsm", ".xls"):
         try:
-            result = parse_excel(content)
+            excel_content = content
+            if ext == ".xls":
+                # openpyxl cannot read the legacy BIFF .xls format.
+                # Convert its cell values in memory, then reuse the same
+                # Doorwin worksheet parser so rebate and both shutter rows
+                # are mapped through one consistent code path.
+                import io
+                import xlrd
+                from openpyxl import Workbook
 
+                source_book = xlrd.open_workbook(file_contents=content)
+                converted_book = Workbook()
+                converted_book.remove(converted_book.active)
+
+                for source_sheet in source_book.sheets():
+                    target_sheet = converted_book.create_sheet(source_sheet.name)
+                    for row_index in range(source_sheet.nrows):
+                        for col_index in range(source_sheet.ncols):
+                            value = source_sheet.cell_value(row_index, col_index)
+                            if value == "":
+                                value = None
+                            target_sheet.cell(
+                                row=row_index + 1,
+                                column=col_index + 1,
+                                value=value
+                            )
+
+                output = io.BytesIO()
+                converted_book.save(output)
+                excel_content = output.getvalue()
+
+            result = parse_excel(excel_content)
             if isinstance(result, dict) and result.get("doors"):
+                result["source_format"] = "xls" if ext == ".xls" else "xlsx"
                 return result
 
         except Exception as exc:
