@@ -3,3 +3,124 @@
 .hardware-help{background:#f5f8fc;border-left:3px solid #4472c4;padding:10px 12px;border-radius:4px}
 .wide-field{grid-column:span 2}.subheading{margin:22px 0 10px;font-size:15px;color:#1c3558}.hardware-input-table{min-width:1150px}.hardware-input-table td input,.hardware-input-table td select{min-width:105px}.doorwin-preview{overflow:hidden}.preview-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:15px}.preview-heading p{margin:0;color:#6a788b;font-size:12px}.preview-tag{white-space:nowrap;border:1px solid #d6deea;border-radius:20px;padding:5px 10px;font-size:11px;color:#526176}.paper-preview{background:#fff;border:1px solid #cbd5e1;padding:18px;overflow:auto}.paper-preview>h2{text-align:center;font-size:18px;border-bottom:2px solid #17365d;padding-bottom:10px;margin-bottom:10px}.preview-meta{display:grid;grid-template-columns:1fr 1fr;gap:6px 20px;font-size:11px;font-weight:650;margin-bottom:14px}.-meta span:nth-child(7){grid-column:1/-1;text-align:center;font-size:12px;margin:5px 0}.paper-preview h3{font-size:13px;margin:16px 0 7px;color:#172b49}.doorwin-table,.doorwin-hardware{width:100%;min-width:1300px;border-collapse:collapse;table-layout:auto}.doorwin-table th,.doorwin-table td,.doorwin-hardware th,.doorwin-hardware td{border:1px solid #8996a6;padding:5px 4px;text-align:center;font-size:9px;white-space:normal}.doorwin-table th,.doorwin-hardware th{background:#e5ebf3;color:#1b2b43;text-transform:none;letter-spacing:0;font-size:9px}.doorwin-table td{font-size:9px}.doorwin-hardware{min-width:900px}.doorwin-hardware th:nth-child(2),.doorwin-hardware td:nth-child(2){text-align:left;width:48%}.doorwin-hardware th:last-child,.doorwin-hardware td:last-child{text-align:left;width:35%}.powder-table{min-width:1200px}@media(max-width:700px){.wide-field{grid-column:span 1}.preview-heading{display:block}.preview-tag{display:inline-block;margin-top:8px}.preview-meta{grid-template-columns:1fr}}
 .colour-label{float:right;font-size:11px;font-weight:600}
+
+
+/* Doorwin preview alignment */
+.doorwin-preview {
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+}
+.doorwin-preview .paper-preview {
+  width: 100%;
+  max-width: 100%;
+  padding: 16px;
+  border-radius: 4px;
+}
+.doorwin-preview .preview-heading {
+  align-items: center;
+}
+.doorwin-preview .preview-meta {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 8px 16px;
+  line-height: 1.4;
+}
+.doorwin-preview .preview-meta span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.doorwin-preview .preview-meta span:nth-child(7) {
+  grid-column: 1 / -1;
+  text-align: left;
+  font-size: 11px;
+  margin: 0;
+  padding: 6px 8px;
+  background: #f5f7fa;
+  border-radius: 4px;
+}
+.doorwin-preview .table-wrap {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  margin: 8px 0 16px;
+  scrollbar-gutter: stable;
+}
+.doorwin-preview .doorwin-table {
+  width: 100%;
+  min-width: 1450px;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+.doorwin-preview .doorwin-table th,
+.doorwin-preview .doorwin-table td {
+  box-sizing: border-box;
+  padding: 7px 5px;
+  vertical-align: middle;
+  text-align: center;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.doorwin-preview .doorwin-table td > div {
+  padding: 2px 0;
+  white-space: nowrap;
+}
+.doorwin-preview .doorwin-hardware {
+  width: 100%;
+  min-width: 760px;
+  table-layout: fixed;
+}
+.doorwin-preview .doorwin-hardware th,
+.doorwin-preview .doorwin-hardware td {
+  padding: 8px 9px;
+  vertical-align: middle;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.doorwin-preview .doorwin-hardware th:first-child,
+.doorwin-preview .doorwin-hardware td:first-child {
+  width: 7%;
+  text-align: center;
+}
+.doorwin-preview .doorwin-hardware th:nth-child(2),
+.doorwin-preview .doorwin-hardware td:nth-child(2) {
+  width: 36%;
+  text-align: left;
+}
+.doorwin-preview .doorwin-hardware th:nth-child(3),
+.doorwin-preview .doorwin-hardware td:nth-child(3) {
+  width: 12%;
+  text-align: center;
+}
+.doorwin-preview .doorwin-hardware th:nth-child(4),
+.doorwin-preview .doorwin-hardware td:nth-child(4) {
+  width: 45%;
+  text-align: left;
+}
+.doorwin-preview .powder-table {
+  min-width: 1120px;
+}
+.doorwin-preview .colour-label {
+  float: right;
+}
+@media (max-width: 900px) {
+  .doorwin-preview .paper-preview {
+    padding: 10px;
+  }
+  .doorwin-preview .preview-meta {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .doorwin-preview .preview-meta {
+    grid-template-columns: 1fr;
+  }
+  .doorwin-preview .preview-meta span:nth-child(7) {
+    grid-column: auto;
+  }
+  .doorwin-preview .colour-label {
+    float: none;
+    display: block;
+    margin-top: 5px;
+  }
+}
