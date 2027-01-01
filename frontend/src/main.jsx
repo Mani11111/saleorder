@@ -830,6 +830,9 @@ function App() {
                             }
                           >
                             <option value="single_leaf">Single Door (SD)</option>
+                            <option value="double_leaf">
+                              Double Door (DD)
+                            </option>
                             <option value="double_leaf_equal">
                               Double Door (DD) - Equal
                             </option>
