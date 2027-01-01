@@ -1197,11 +1197,47 @@ function App() {
                                     row.shutter_2_height_mm ?? ""}
                                 </td>
                                 <td>{row.quantity}</td>
-                                <td>{row.blank_1_width_mm ?? row.shutters?.[0]?.blank_width_mm ?? ""}</td>
-                                <td>{row.blank_1_height_mm ?? row.shutters?.[0]?.blank_height_mm ?? ""}</td>
+                                <td>
+                                  {isDouble ? (
+                                    <>
+                                      <div>S1: {row.blank_1_width_mm ?? row.shutters?.[0]?.blank_width_mm ?? ""}</div>
+                                      <div>S2: {row.blank_2_width_mm ?? row.shutters?.[1]?.blank_width_mm ?? ""}</div>
+                                    </>
+                                  ) : (
+                                    row.blank_1_width_mm ?? row.shutters?.[0]?.blank_width_mm ?? ""
+                                  )}
+                                </td>
+                                <td>
+                                  {isDouble ? (
+                                    <>
+                                      <div>S1: {row.blank_1_height_mm ?? row.shutters?.[0]?.blank_height_mm ?? ""}</div>
+                                      <div>S2: {row.blank_2_height_mm ?? row.shutters?.[1]?.blank_height_mm ?? ""}</div>
+                                    </>
+                                  ) : (
+                                    row.blank_1_height_mm ?? row.shutters?.[0]?.blank_height_mm ?? ""
+                                  )}
+                                </td>
                                 <td>{row.quantity}</td>
-                                <td>{row.blank_l_1_width_mm ?? row.blank_l_width_mm ?? row.shutters?.[0]?.blank_l_width_mm ?? ""}</td>
-                                <td>{row.blank_l_1_height_mm ?? row.blank_l_height_mm ?? row.shutters?.[0]?.blank_l_height_mm ?? ""}</td>
+                                <td>
+                                  {isDouble ? (
+                                    <>
+                                      <div>S1: {row.blank_l_1_width_mm ?? row.blank_l_width_mm ?? row.shutters?.[0]?.blank_l_width_mm ?? ""}</div>
+                                      <div>S2: {row.blank_l_2_width_mm ?? row.shutters?.[1]?.blank_l_width_mm ?? ""}</div>
+                                    </>
+                                  ) : (
+                                    row.blank_l_1_width_mm ?? row.blank_l_width_mm ?? row.shutters?.[0]?.blank_l_width_mm ?? ""
+                                  )}
+                                </td>
+                                <td>
+                                  {isDouble ? (
+                                    <>
+                                      <div>S1: {row.blank_l_1_height_mm ?? row.blank_l_height_mm ?? row.shutters?.[0]?.blank_l_height_mm ?? ""}</div>
+                                      <div>S2: {row.blank_l_2_height_mm ?? row.shutters?.[1]?.blank_l_height_mm ?? ""}</div>
+                                    </>
+                                  ) : (
+                                    row.blank_l_1_height_mm ?? row.blank_l_height_mm ?? row.shutters?.[0]?.blank_l_height_mm ?? ""
+                                  )}
+                                </td>
                                 <td>{row.quantity}</td>
                                 <td rowSpan={isDouble ? 2 : 1}>
                                   {row.frame_cutting_width_mm ?? row.frame_width_mm}
@@ -1214,21 +1250,6 @@ function App() {
                                 <td rowSpan={isDouble ? 2 : 1}>{row.head_frame_height_mm}</td>
                                 <td rowSpan={isDouble ? 2 : 1}>{row.quantity}</td>
                               </tr>
-                              {isDouble && (
-                                <tr>
-                                  <td></td>
-                                  <td></td>
-                                  <td></td>
-                                  <td></td>
-                                  <td>{row.quantity}</td>
-                                  <td>{row.blank_2_width_mm ?? row.shutters?.[1]?.blank_width_mm ?? ""}</td>
-                                  <td>{row.blank_2_height_mm ?? row.shutters?.[1]?.blank_height_mm ?? ""}</td>
-                                  <td>{row.quantity}</td>
-                                  <td>{row.blank_l_2_width_mm ?? row.shutters?.[1]?.blank_l_width_mm ?? ""}</td>
-                                  <td>{row.blank_l_2_height_mm ?? row.shutters?.[1]?.blank_l_height_mm ?? ""}</td>
-                                  <td>{row.quantity}</td>
-                                </tr>
-                              )}
                             </React.Fragment>
                           );
                         })}
