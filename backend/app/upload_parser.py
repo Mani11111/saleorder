@@ -99,10 +99,24 @@ def parse_excel(content):
                 if not job["job_description"]:
                     job["job_description"] = c
 
-            # Identify table headers by their labels, not by a fixed row number.
-            is_door_header = "DOOR NO" in joined and ("REBITE SIZE" in joined or "REBYTE SIZE" in joined)
+            # Identify the door table header even when customers spell Rebate differently.
+            header_compact = re.sub(r"[^A-Z0-9]", "", joined)
+            has_rebate_header = any(
+                label in header_compact
+                for label in ("REBATESIZE", "REBITESIZE", "REBYTESIZE")
+            )
+            is_door_header = "DOORNO" in header_compact and has_rebate_header
             if is_door_header:
                 in_schedule, in_hardware, in_powder = True, False, False
+                last_door = None
+                rebate_col = next(
+                    (
+                        idx for idx, value in enumerate(row)
+                        if "REB" in re.sub(r"[^A-Z]", "", _s(value).upper())
+                        and "SIZE" in re.sub(r"[^A-Z]", "", _s(value).upper())
+                    ),
+                    6,
+                )
                 continue
             if "HARDWARE OUR SCOPE" in joined:
                 in_schedule, in_powder = False, False
@@ -121,12 +135,17 @@ def parse_excel(content):
                 door_no = _s(padded[3])
                 if door_no and re.match(r"^[A-Za-z]{1,5}[-/]?\d+[A-Za-z]?$", door_no):
                     width, height = _num(padded[4]), _num(padded[5])
-                    if width is not None and height is not None and door_no.upper() not in seen_door_ids:
+                    door_key = (
+                        ws.title,
+                        re.sub(r"\s+", " ", section_description).strip().upper(),
+                        door_no.upper(),
+                    )
+                    if width is not None and height is not None and door_key not in seen_door_ids:
                         desc = section_description.lower()
                         if "unequal" in desc:
                             typ = "double_leaf_unequal"
                         elif "double" in desc:
-                            typ = "double_leaf"
+                            typ = "double_leaf_equal"
                         elif "fire" in desc:
                             typ = "fire_rated"
                         elif "toilet" in desc:
@@ -136,7 +155,7 @@ def parse_excel(content):
                         parsed_door = {
                             "door_no": door_no, "description": section_description,
                             "door_type": typ, "width_mm": width, "height_mm": height,
-                            "rebate_mm": _num(padded[6], 125), "opening": _s(padded[7]),
+                            "rebate_mm": _num(padded[rebate_col], 125), "opening": _s(padded[7]),
                             "quantity": int(_num(padded[8], 1)),
                             "shutter_1_width_mm": _num(padded[9]), "shutter_1_height_mm": _num(padded[10]),
                             "blank_1_width_mm": _num(padded[12]), "blank_1_height_mm": _num(padded[13]),
@@ -146,7 +165,7 @@ def parse_excel(content):
                         }
                         all_doors.append(parsed_door)
                         last_door = parsed_door
-                        seen_door_ids.add(door_no.upper())
+                        seen_door_ids.add(door_key)
                 elif last_door is not None:
                     # Double-leaf schedules place the second shutter/blank on a
                     # continuation row with no repeated door number.
