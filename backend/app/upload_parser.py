@@ -177,6 +177,11 @@ def parse_excel(content):
                     if bw is not None and bh is not None:
                         last_door["blank_2_width_mm"] = bw
                         last_door["blank_2_height_mm"] = bh
+                    # The second Blank Size (L) is in columns P/Q as well.
+                    blank_l_w, blank_l_h = _num(padded[15]), _num(padded[16])
+                    if blank_l_w is not None and blank_l_h is not None:
+                        last_door["blank_l_2_width_mm"] = blank_l_w
+                        last_door["blank_l_2_height_mm"] = blank_l_h
 
             if in_hardware:
                 serial = _num(padded[2]); desc = _s(padded[3]); qty = _s(padded[15]); spec = _s(padded[17])
