@@ -58,7 +58,12 @@ Rules:
 - Door quantity must come from the actual Qty/Quantity column. If uncertain, use 1 and do not guess.
 - width_mm and height_mm are the opening/frame dimensions, not calculated shutter or blank dimensions.
 - Map door type to single_leaf, double_leaf, double_leaf_equal, double_leaf_unequal, or fire_rated.
-- Use double_leaf_unequal for unequal double leaves; double_leaf_equal for equal double leaves; use fire_rated when fire-rated is explicitly stated.
+- IMPORTANT: Read the SELECTED VALUE in the Shutter field, not the field label or its list of choices. The label may say "Shutter - Single / Double / Triple"; that label alone does NOT mean the door is single or double.
+- If the selected Shutter value says "Double Door", "Double", or "2 Leaf", classify it as a double door even if another part of the document or the job description contains the word "Single".
+- If the selected value says "Single Door" or "Single", classify it as single_leaf.
+- Use double_leaf_unequal for unequal double leaves and double_leaf_equal for equal double leaves. If the document confirms a double door but does not establish equal/unequal leaves, use double_leaf.
+- Use fire_rated when fire-rated is explicitly stated; do not lose the fire-rated classification.
+- Copy the selected Shutter field value into the door's shutter_type and description fields so the application can validate the classification.
 - Hardware quantity is the quantity printed in the hardware schedule. Use quantity_basis="job_total" unless the document explicitly states per door.
 - kind must be hardware or material. scope must be our_scope or client_scope.
 - Use empty strings for unknown text, null for unknown optional ratio, and omit uncertain door rows rather than inventing dimensions.
@@ -138,11 +143,25 @@ def _normalise(payload: dict[str, Any], filename: str) -> dict[str, Any]:
         if width <= 0 or height <= 0 or qty <= 0:
             continue
         typ = str(raw.get("door_type") or "single_leaf").lower()
+        description = str(raw.get("description") or "").strip()
+        shutter_type = str(raw.get("shutter_type") or raw.get("shutter") or "").strip()
+
+        # Guard against Gemini returning single_leaf when the selected
+        # shutter value clearly identifies a double door.
+        explicit_shutter = shutter_type or description
+        if re.search(r"\b(double\s*[-_]?\s*door|double\s+leaf|2\s*[- ]?leaf)\b", explicit_shutter, re.I):
+            if typ != "fire_rated":
+                typ = "double_leaf"
+        elif re.search(r"\bsingle\s*[-_]?\s*door\b", shutter_type, re.I):
+            if typ != "fire_rated":
+                typ = "single_leaf"
+
         if typ not in {"single_leaf", "double_leaf", "double_leaf_equal", "double_leaf_unequal", "fire_rated"}:
             typ = "single_leaf"
         door = {
             "door_no": str(raw.get("door_no") or ""),
-            "description": str(raw.get("description") or ""),
+            "description": description,
+            "shutter_type": shutter_type,
             "door_type": typ,
             "width_mm": width, "height_mm": height,
             "rebate_mm": float(raw.get("rebate_mm") or 125),
