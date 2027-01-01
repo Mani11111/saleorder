@@ -54,3 +54,19 @@ def load_json(name, default):
 
 def save_json(name, data):
     (BASE_DIR / name).write_text(json.dumps(data, indent=2), encoding="utf-8")
+
+
+def merge_defaults(default, saved):
+    """Merge newly introduced settings into existing saved configuration."""
+    if not isinstance(default, dict) or not isinstance(saved, dict):
+        return saved if saved is not None else default
+    merged = {}
+    for key, value in default.items():
+        if key in saved:
+            merged[key] = merge_defaults(value, saved[key]) if isinstance(value, dict) else saved[key]
+        else:
+            merged[key] = value
+    for key, value in saved.items():
+        if key not in merged:
+            merged[key] = value
+    return merged
