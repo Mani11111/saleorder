@@ -348,6 +348,12 @@ def calculate_door(door, rules):
     else:
         blank_l_widths = [blank_widths[0] - 111]
 
+    # Attach the L blank dimensions to their corresponding shutter records.
+    # This keeps per-leaf P and L values together for every output renderer.
+    for index, shutter in enumerate(shutters):
+        shutter["blank_l_width_mm"] = rnd(blank_l_widths[index])
+        shutter["blank_l_height_mm"] = rnd(blank_height)
+
     if leaf_count == 2:
         # Double-door frame and head-frame dimensions match the workbook.
         frame_cutting_width = frame_width
