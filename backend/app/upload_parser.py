@@ -332,7 +332,7 @@ def _apply_explicit_shutter_classification(job, source_text):
         return job
 
     lines = [
-        re.sub(r"\\s+", " ", line).strip()
+        re.sub(r"\s+", " ", line).strip()
         for line in str(source_text or "").splitlines()
         if line.strip()
     ]
@@ -342,10 +342,10 @@ def _apply_explicit_shutter_classification(job, source_text):
             continue
 
         selected_text = " ".join(lines[index:index + 3])
-        if not re.search(r"\\bDOUBLE\\s*[-_]?\\s*DOOR\\b", selected_text, re.I):
+        if not re.search(r"\bDOUBLE\s*[-_]?\s*DOOR\b", selected_text, re.I):
             continue
 
-        unequal = bool(re.search(r"\\bDOUBLE\\s+DOOR\\b.{0,30}\\bUNEQUAL\\b|\\bUNEQUAL\\b.{0,30}\\bDOUBLE\\s+DOOR\\b", selected_text, re.I))
+        unequal = bool(re.search(r"\bDOUBLE\s+DOOR\b.{0,30}\bUNEQUAL\b|\bUNEQUAL\b.{0,30}\bDOUBLE\s+DOOR\b", selected_text, re.I))
         door_type = "double_leaf_unequal" if unequal else "double_leaf_equal"
 
         for door in job["doors"]:
