@@ -189,18 +189,11 @@ def calculate_door(door, rules):
 
         cfg = r["double_leaf_equal"]
 
-        # Match the Doorwin workbook: total shutter width is door width - 88.
-        # Prefer the two measured/imported shutter widths when the source schedule
-        # supplies them; this preserves the exact Excel dimensions.
-        source_w1 = float(door.get("shutter_1_width_mm") or 0)
-        source_w2 = float(door.get("shutter_2_width_mm") or 0)
-        if source_w1 > 0 and source_w2 > 0:
-            shutter_widths = [source_w1, source_w2]
-        else:
-            total_shutter_w = width - 88
-            if total_shutter_w <= 0:
-                raise ValueError("Invalid double door width.")
-            shutter_widths = [total_shutter_w / 2, total_shutter_w / 2]
+        # Excel rule for equal double doors: (overall width - 88) / 2.
+        total_shutter_w = width - 88
+        if total_shutter_w <= 0:
+            raise ValueError("Invalid double door width.")
+        shutter_widths = [total_shutter_w / 2, total_shutter_w / 2]
 
         leaf_count = 2
 
@@ -208,34 +201,29 @@ def calculate_door(door, rules):
 
         cfg = r["double_leaf_unequal"]
 
-        # The workbook uses the measured small-leaf width (for example 300 mm)
-        # and calculates the main leaf as (overall width - 88) - small leaf.
+        # Excel rule for unequal double doors: main leaf = (overall width - 88)
+        # minus the smaller leaf. Keep the imported smaller-leaf size when present,
+        # but always recalculate the main leaf from the current editable door width.
+        total_shutter_w = width - 88
+        if total_shutter_w <= 0:
+            raise ValueError("Invalid double door width.")
+
         source_w1 = float(door.get("shutter_1_width_mm") or 0)
         source_w2 = float(door.get("shutter_2_width_mm") or 0)
-        if source_w1 > 0 and source_w2 > 0:
-            shutter_widths = [source_w1, source_w2]
-        else:
-            total_shutter_w = width - 88
-            if total_shutter_w <= 0:
-                raise ValueError("Invalid double door width.")
-            small_leaf = float(
-                door.get("small_leaf_width_mm")
-                or cfg.get("small_leaf_width_mm", 300)
-            )
-            ratio_value = door.get("main_leaf_ratio")
-            if ratio_value is not None:
-                ratio = float(ratio_value)
-                if not 0 < ratio < 1:
-                    raise ValueError("Main leaf ratio must be between 0 and 1.")
-                shutter_widths = [
-                    total_shutter_w * ratio,
-                    total_shutter_w * (1 - ratio)
-                ]
-            else:
-                if not 0 < small_leaf < total_shutter_w:
-                    raise ValueError("Small shutter width must be between zero and total shutter width.")
-                shutter_widths = [total_shutter_w - small_leaf, small_leaf]
+        source_small_leaf = min(
+            (value for value in (source_w1, source_w2) if value > 0),
+            default=0
+        )
+        small_leaf = float(
+            door.get("small_leaf_width_mm")
+            or source_small_leaf
+            or cfg.get("small_leaf_width_mm", 300)
+        )
+        if not 0 < small_leaf < total_shutter_w:
+            raise ValueError("Small shutter width must be between zero and total shutter width.")
 
+        # Keep the workbook's order: main shutter first, smaller shutter second.
+        shutter_widths = [total_shutter_w - small_leaf, small_leaf]
         leaf_count = 2
 
     else:
@@ -272,13 +260,11 @@ def calculate_door(door, rules):
     # --------------------------------------------------------
 
     if leaf_count == 2:
-        # Doorwin workbook: Blank P1 = Shutter 1 + 186;
-        # Blank P2 = Shutter 2 + 122.
-        source_blank_1 = float(door.get("blank_1_width_mm") or 0)
-        source_blank_2 = float(door.get("blank_2_width_mm") or 0)
+        # Recalculate both blank sizes from the current shutter widths.
+        # Excel: Blank P1 = Shutter 1 + 186; Blank P2 = Shutter 2 + 122.
         blank_widths = [
-            source_blank_1 if source_blank_1 > 0 else shutter_widths[0] + 186,
-            source_blank_2 if source_blank_2 > 0 else shutter_widths[1] + 122,
+            shutter_widths[0] + 186,
+            shutter_widths[1] + 122,
         ]
     else:
         blank_widths = [
@@ -348,13 +334,11 @@ def calculate_door(door, rules):
     # --------------------------------------------------------
 
     if leaf_count == 2:
-        # Doorwin workbook: Blank L1 = Blank P1 - 170;
-        # Blank L2 = Blank P2 - 77. Preserve imported values when present.
-        source_blank_l1 = float(door.get("blank_l_width_mm") or 0)
-        source_blank_l2 = float(door.get("blank_l_2_width_mm") or 0)
+        # Recalculate both Blank L sizes from the current Blank P values.
+        # Excel: Blank L1 = Blank P1 - 170; Blank L2 = Blank P2 - 77.
         blank_l_widths = [
-            source_blank_l1 if source_blank_l1 > 0 else blank_widths[0] - 170,
-            source_blank_l2 if source_blank_l2 > 0 else blank_widths[1] - 77,
+            blank_widths[0] - 170,
+            blank_widths[1] - 77,
         ]
     else:
         blank_l_widths = [blank_widths[0] - 111]
