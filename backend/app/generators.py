@@ -1263,8 +1263,8 @@ def generate_pdf(job, rows):
     doc = SimpleDocTemplate(
         str(path),
         pagesize=landscape(A4),
-        rightMargin=5 * mm,
-        leftMargin=5 * mm,
+        rightMargin=7 * mm,
+        leftMargin=7 * mm,
         topMargin=29 * mm,
         bottomMargin=10 * mm
     )
@@ -1425,9 +1425,10 @@ def generate_pdf(job, rows):
             14, 14, 8
         ]
 
+        available_width = landscape(A4)[0] - doc.leftMargin - doc.rightMargin
         table = Table(
             data,
-            colWidths=[w * mm for w in widths],
+            colWidths=[w * mm * (available_width / (sum(widths) * mm)) for w in widths],
             repeatRows=2
         )
 
@@ -1451,8 +1452,8 @@ def generate_pdf(job, rows):
             ("SPAN", (21, 0), (21, 1)),
 
             ("BACKGROUND", (0, 0), (-1, 1),
-             colors.HexColor("#C5D5E9")),
-            ("TEXTCOLOR", (0, 0), (-1, 1), colors.white),
+             colors.HexColor("#DCE6F1")),
+            ("TEXTCOLOR", (0, 0), (-1, 1), colors.HexColor("#172B49")),
             ("GRID", (0, 0), (-1, -1), 0.3, colors.grey),
             ("FONTSIZE", (0, 0), (-1, -1), 5.5),
             ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
@@ -1481,20 +1482,18 @@ def generate_pdf(job, rows):
                 Paragraph(escape(item["specification"]), small)
             ])
 
+        available_width = landscape(A4)[0] - doc.leftMargin - doc.rightMargin
+        hardware_widths = [12, 105, 25, 125]
         table = Table(
             data,
-            colWidths=[
-                12 * mm,
-                105 * mm,
-                25 * mm,
-                125 * mm
-            ],
+            colWidths=[w * mm * (available_width / (sum(hardware_widths) * mm)) for w in hardware_widths],
             repeatRows=1
         )
 
         table.setStyle(TableStyle([
             ("BACKGROUND", (0, 0), (-1, 0),
-             colors.HexColor("#C5D5E9")),
+             colors.HexColor("#DCE6F1")),
+            ("TEXTCOLOR", (0, 0), (-1, 0), colors.HexColor("#172B49")),
             ("GRID", (0, 0), (-1, -1), 0.35, colors.grey),
             ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
             ("ALIGN", (0, 0), (0, -1), "CENTER"),
