@@ -1220,14 +1220,12 @@ function App() {
                                   <td></td>
                                   <td></td>
                                   <td></td>
-                                  <td>{row.shutters?.[1]?.shutter_width_mm ?? row.shutter_2_width_mm ?? ""}</td>
-                                  <td>{row.shutters?.[1]?.shutter_height_mm ?? row.shutter_2_height_mm ?? ""}</td>
                                   <td>{row.quantity}</td>
                                   <td>{row.blank_2_width_mm ?? row.shutters?.[1]?.blank_width_mm ?? ""}</td>
                                   <td>{row.blank_2_height_mm ?? row.shutters?.[1]?.blank_height_mm ?? ""}</td>
                                   <td>{row.quantity}</td>
                                   <td>{row.blank_l_2_width_mm ?? ""}</td>
-                                  <td>{row.blank_l_2_height_mm ?? row.blank_l_2_height_mm ?? ""}</td>
+                                  <td>{row.blank_l_2_height_mm ?? ""}</td>
                                   <td>{row.quantity}</td>
                                 </tr>
                               )}
