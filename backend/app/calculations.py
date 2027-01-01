@@ -1,4 +1,4 @@
-from .config import load_json, DEFAULT_RULES, DEFAULT_HARDWARE
+from .config import load_json, DEFAULT_RULES, DEFAULT_HARDWARE, merge_defaults
 
 
 # ============================================================
@@ -672,9 +672,9 @@ def calculate_hardware_schedule(job):
 
 def calculate_job(job):
 
-    rules = load_json(
-        "calculation_rules.json",
-        DEFAULT_RULES
+    rules = merge_defaults(
+        DEFAULT_RULES,
+        load_json("calculation_rules.json", DEFAULT_RULES)
     )
 
     hardware = load_json(
