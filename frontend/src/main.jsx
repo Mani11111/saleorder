@@ -1170,19 +1170,16 @@ function App() {
                           return (
                             <React.Fragment key={index}>
                               <tr>
-                                <td rowSpan={isDouble ? 2 : 1}>
-                                  {Number(
-                                    String(row.door_no || "").match(/\d+/)?.[0] ||
-                                      index + 1,
-                                  )}
+                                <td>
+                                  {(row.si_no ?? index + 1)}
                                 </td>
-                                <td rowSpan={isDouble ? 2 : 1}>{row.door_no}</td>
-                                <td rowSpan={isDouble ? 2 : 1}>{isDouble ? "DD" : "SD"}</td>
-                                <td rowSpan={isDouble ? 2 : 1}>{row.width_mm}</td>
-                                <td rowSpan={isDouble ? 2 : 1}>{row.height_mm}</td>
-                                <td rowSpan={isDouble ? 2 : 1}>{row.rebate_mm}</td>
-                                <td rowSpan={isDouble ? 2 : 1}>{row.opening}</td>
-                                <td rowSpan={isDouble ? 2 : 1}>{row.quantity}</td>
+                                <td>{row.door_no}</td>
+                                <td>{isDouble ? "DD" : "SD"}</td>
+                                <td>{row.width_mm}</td>
+                                <td>{row.height_mm}</td>
+                                <td>{row.rebate_mm}</td>
+                                <td>{row.opening}</td>
+                                <td>{row.quantity}</td>
                                 <td>
                                   {row.shutters?.[0]?.shutter_width_mm ??
                                     row.shutter_1_width_mm ?? ""}
@@ -1242,16 +1239,16 @@ function App() {
                                   )}
                                 </td>
                                 <td>{row.quantity}</td>
-                                <td rowSpan={isDouble ? 2 : 1}>
+                                <td>
                                   {row.frame_cutting_width_mm ?? row.frame_width_mm}
                                 </td>
-                                <td rowSpan={isDouble ? 2 : 1}>
+                                <td>
                                   {row.frame_cutting_height_mm ?? row.frame_height_mm}
                                 </td>
-                                <td rowSpan={isDouble ? 2 : 1}>{row.frame_quantity ?? row.quantity * 2}</td>
-                                <td rowSpan={isDouble ? 2 : 1}>{row.head_frame_width_mm}</td>
-                                <td rowSpan={isDouble ? 2 : 1}>{row.head_frame_height_mm}</td>
-                                <td rowSpan={isDouble ? 2 : 1}>{row.quantity}</td>
+                                <td>{row.frame_quantity ?? row.quantity * 2}</td>
+                                <td>{row.head_frame_width_mm}</td>
+                                <td>{row.head_frame_height_mm}</td>
+                                <td>{row.quantity}</td>
                               </tr>
                             </React.Fragment>
                           );
