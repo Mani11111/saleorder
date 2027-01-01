@@ -1882,12 +1882,43 @@ def parse_any(filename: str, content: bytes):
 
     ext = Path(filename).suffix.lower()
 
-    # Excel parsing remains unchanged.
-    if ext in (".xlsx", ".xlsm"):
+    # Parse both modern Excel files and legacy .xls workbooks.
+    if ext in (".xlsx", ".xlsm", ".xls"):
         try:
-            result = parse_excel(content)
+            excel_content = content
+            if ext == ".xls":
+                # openpyxl cannot read the legacy BIFF .xls format.
+                # Convert its cell values in memory, then reuse the same
+                # Doorwin worksheet parser so rebate and both shutter rows
+                # are mapped through one consistent code path.
+                import io
+                import xlrd
+                from openpyxl import Workbook
 
+                source_book = xlrd.open_workbook(file_contents=content)
+                converted_book = Workbook()
+                converted_book.remove(converted_book.active)
+
+                for source_sheet in source_book.sheets():
+                    target_sheet = converted_book.create_sheet(source_sheet.name)
+                    for row_index in range(source_sheet.nrows):
+                        for col_index in range(source_sheet.ncols):
+                            value = source_sheet.cell_value(row_index, col_index)
+                            if value == "":
+                                value = None
+                            target_sheet.cell(
+                                row=row_index + 1,
+                                column=col_index + 1,
+                                value=value
+                            )
+
+                output = io.BytesIO()
+                converted_book.save(output)
+                excel_content = output.getvalue()
+
+            result = parse_excel(excel_content)
             if isinstance(result, dict) and result.get("doors"):
+                result["source_format"] = "xls" if ext == ".xls" else "xlsx"
                 return result
 
         except Exception as exc:
