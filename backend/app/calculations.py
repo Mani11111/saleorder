@@ -276,9 +276,7 @@ def calculate_door(door, rules):
     # exactly equal to the shutter length for double-leaf doors.
     # Preserve the existing configurable single-door formula unchanged.
     blank_height = (
-        shutter_height
-        if leaf_count == 2
-        else shutter_height + cfg["blank_height_addition_mm"]
+        shutter_height + cfg.get("blank_height_addition_mm", 0)
     )
 
     # --------------------------------------------------------
