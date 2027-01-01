@@ -320,6 +320,47 @@ def _parse_horizontal_quote_pdf(content: bytes):
     return job
 
 
+def _apply_explicit_shutter_classification(job, source_text):
+    """Honor an explicitly selected 'Double Door' value in OCR/text quotations.
+
+    Customer forms often print the available choices in the field label
+    (Single / Double / Triple) and the selected value separately. Only treat
+    'Double Door' as a selection when it appears on the shutter field line or
+    its immediate continuation, not merely in the list of available choices.
+    """
+    if not isinstance(job, dict) or not job.get("doors"):
+        return job
+
+    lines = [
+        re.sub(r"\\s+", " ", line).strip()
+        for line in str(source_text or "").splitlines()
+        if line.strip()
+    ]
+
+    for index, line in enumerate(lines):
+        if "SHUTTER" not in line.upper():
+            continue
+
+        selected_text = " ".join(lines[index:index + 3])
+        if not re.search(r"\\bDOUBLE\\s*[-_]?\\s*DOOR\\b", selected_text, re.I):
+            continue
+
+        unequal = bool(re.search(r"\\bDOUBLE\\s+DOOR\\b.{0,30}\\bUNEQUAL\\b|\\bUNEQUAL\\b.{0,30}\\bDOUBLE\\s+DOOR\\b", selected_text, re.I))
+        door_type = "double_leaf_unequal" if unequal else "double_leaf_equal"
+
+        for door in job["doors"]:
+            # Do not replace an explicit fire-rated classification.
+            if str(door.get("door_type", "")).lower() != "fire_rated":
+                door["door_type"] = door_type
+                door["shutter_type"] = "Double Door"
+                if not door.get("description") or "shutter" in str(door.get("description", "")).lower():
+                    door["description"] = "Double Door"
+
+        return job
+
+    return job
+
+
 def _classification(shutter_text, general_type=""):
     combined = f"{_s(shutter_text)} {_s(general_type)}".lower()
 
@@ -1952,6 +1993,7 @@ def parse_any(filename: str, content: bytes):
         print("NATIVE PDF TEXT LENGTH:", len(native_text))
 
         native_result = parse_text_job(native_text)
+        native_result = _apply_explicit_shutter_classification(native_result, native_text)
 
         if native_result.get("doors"):
             native_result["source_format"] = "pdf"
@@ -1987,6 +2029,7 @@ def parse_any(filename: str, content: bytes):
         )
 
         ocr_result = parse_text_job(combined_text)
+        ocr_result = _apply_explicit_shutter_classification(ocr_result, combined_text)
 
         ocr_result["source_format"] = "pdf"
         ocr_result["extracted_text_preview"] = combined_text[:12000]
